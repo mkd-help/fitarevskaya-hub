@@ -1,10 +1,17 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Фитаревская 15к2 — Сервисы для жителей</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#2a2420">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Домовой журнал">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<title>Домовой журнал — Фитаревская 15к2</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;background:#2a2420;color:#fff;min-height:100vh;padding:16px;line-height:1.5}
@@ -24,10 +31,121 @@ body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;background:#2a2420;c
 .footer{margin-top:20px;padding:16px;text-align:center;font-size:12px;color:#888;line-height:1.6}
 .footer a{color:#ff9800;text-decoration:none}
 .copyright{margin-top:10px;font-size:11px;color:#666}
+
+/* ===== ПОДСКАЗКА УСТАНОВКИ ===== */
+.install-overlay{
+  display:none;
+  position:fixed;
+  top:0;left:0;right:0;bottom:0;
+  background:rgba(0,0,0,0.7);
+  z-index:1000;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+}
+.install-overlay.show{display:flex}
+.install-modal{
+  background:#1e1a16;
+  border-radius:16px;
+  padding:24px 20px;
+  max-width:420px;
+  width:100%;
+  border:2px solid #ff9800;
+  animation:slideUp .3s ease;
+}
+@keyframes slideUp{
+  from{transform:translateY(20px);opacity:0}
+  to{transform:translateY(0);opacity:1}
+}
+.install-modal h3{
+  font-size:18px;
+  margin-bottom:12px;
+  color:#ff9800;
+  text-align:center;
+}
+.install-modal .browser-icon{
+  font-size:40px;
+  text-align:center;
+  margin-bottom:10px;
+}
+.install-modal .instruction{
+  font-size:14px;
+  color:#e0dcd8;
+  line-height:1.6;
+  margin-bottom:16px;
+  background:#2a2420;
+  padding:14px;
+  border-radius:8px;
+}
+.install-modal .instruction ol{
+  padding-left:20px;
+  margin:8px 0;
+}
+.install-modal .instruction li{
+  margin-bottom:6px;
+}
+.install-modal .btn-row{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.install-modal .btn{
+  flex:1 1 0;
+  min-width:0;
+  padding:12px;
+  border:none;
+  border-radius:8px;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  transition:background .15s;
+}
+.btn-install{background:#ff9800;color:#1a1410}
+.btn-install:active{background:#e68a00}
+.btn-later{background:#4a4540;color:#fff}
+.btn-later:active{background:#5a5550}
+.btn-never{background:transparent;color:#888;font-size:12px;border:1px solid #4a4540;margin-top:10px;width:100%}
+.btn-never:active{background:#2a2420}
+
+/* ===== ВСПЛЫВАЮЩАЯ ПОДСКАЗКА (маленькая) ===== */
+.install-toast{
+  position:fixed;
+  bottom:20px;
+  left:16px;
+  right:16px;
+  max-width:608px;
+  margin:0 auto;
+  background:#1e1a16;
+  border:2px solid #ff9800;
+  border-radius:12px;
+  padding:14px 16px;
+  display:none;
+  align-items:center;
+  gap:12px;
+  z-index:999;
+  box-shadow:0 4px 20px rgba(0,0,0,0.5);
+  animation:slideUp .3s ease;
+}
+.install-toast.show{display:flex}
+.install-toast .toast-icon{font-size:28px;flex-shrink:0}
+.install-toast .toast-text{flex:1;font-size:13px;color:#e0dcd8;line-height:1.4}
+.install-toast .toast-text b{color:#ff9800}
+.install-toast .toast-close{
+  background:none;
+  border:none;
+  color:#888;
+  font-size:20px;
+  cursor:pointer;
+  padding:4px 8px;
+  flex-shrink:0;
+}
+.install-toast .toast-close:active{color:#fff}
+
 @media(max-width:480px){
   body{padding:10px}
   .service-card{padding:24px 18px}
   .service-icon{font-size:48px}
+  .install-toast{left:10px;right:10px}
 }
 </style>
 </head>
@@ -35,8 +153,8 @@ body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;background:#2a2420;c
 <div class="container">
 
   <div class="header">
-    <h1>🏠 Фитаревская 15к2</h1>
-    <p>Сервисы для жителей дома<br>г. Москва, ул. Фитаревская, д. 15, корп. 2</p>
+    <h1>🏠 Домовой журнал</h1>
+    <p>Сервисы для жителей дома<br>Фитаревская 15к2</p>
   </div>
 
   <div class="services">
@@ -65,5 +183,231 @@ body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;background:#2a2420;c
   </div>
 
 </div>
+
+<!-- Всплывающая подсказка -->
+<div class="install-toast" id="installToast">
+  <div class="toast-icon">📱</div>
+  <div class="toast-text">
+    <b>Установить как приложение?</b><br>
+    Быстрый доступ с рабочего стола — без адресной строки.
+  </div>
+  <button class="toast-close" onclick="hideToast('later')" aria-label="Закрыть">✕</button>
+</div>
+
+<!-- Модальное окно с инструкцией -->
+<div class="install-overlay" id="installOverlay">
+  <div class="install-modal">
+    <div class="browser-icon" id="browserIcon">🌐</div>
+    <h3 id="installTitle">Установить приложение</h3>
+    <div class="instruction" id="installInstruction"></div>
+    <div class="btn-row">
+      <button class="btn btn-install" onclick="hideToast('installed')">✓ Понятно, установлю</button>
+      <button class="btn btn-later" onclick="hideToast('later')">Позже</button>
+    </div>
+    <button class="btn btn-never" onclick="hideToast('never')">Больше не показывать это предложение</button>
+  </div>
+</div>
+
+<script>
+// ===== ОПРЕДЕЛЕНИЕ БРАУЗЕРА И ОС =====
+function getBrowserInfo() {
+  const ua = navigator.userAgent;
+  const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isAndroid = /Android/.test(ua);
+  
+  let browser = 'unknown';
+  let browserName = 'Браузер';
+  let icon = '🌐';
+  
+  if (/YaBrowser/.test(ua)) {
+    browser = 'yandex';
+    browserName = 'Яндекс Браузер';
+    icon = '🟡';
+  } else if (/OPR|Opera/.test(ua)) {
+    browser = 'opera';
+    browserName = 'Opera';
+    icon = '🔴';
+  } else if (/Edg/.test(ua)) {
+    browser = 'edge';
+    browserName = 'Microsoft Edge';
+    icon = '🔵';
+  } else if (/SamsungBrowser/.test(ua)) {
+    browser = 'samsung';
+    browserName = 'Samsung Internet';
+    icon = '🌐';
+  } else if (/CriOS/.test(ua)) {
+    browser = 'chrome-ios';
+    browserName = 'Chrome на iOS';
+    icon = '🔵';
+  } else if (/Chrome/.test(ua) && !/Edg|OPR|YaBrowser/.test(ua)) {
+    browser = 'chrome';
+    browserName = 'Google Chrome';
+    icon = '🔵';
+  } else if (/Safari/.test(ua) && !/Chrome|CriOS/.test(ua)) {
+    browser = 'safari';
+    browserName = 'Safari';
+    icon = '🧭';
+  } else if (/Firefox/.test(ua)) {
+    browser = 'firefox';
+    browserName = 'Firefox';
+    icon = '🦊';
+  }
+  
+  return { isIOS, isAndroid, browser, browserName, icon };
+}
+
+// ===== ИНСТРУКЦИИ ДЛЯ РАЗНЫХ БРАУЗЕРОВ =====
+function getInstructions(info) {
+  const { isIOS, isAndroid, browser } = info;
+  
+  if (isIOS) {
+    if (browser === 'safari') {
+      return {
+        icon: '🧭',
+        title: 'Установка в Safari',
+        html: `<p>Чтобы установить приложение на iPhone/iPad:</p>
+               <ol>
+                 <li>Нажмите кнопку <b>«Поделиться»</b> (квадрат со стрелкой) внизу экрана</li>
+                 <li>Прокрутите вниз и выберите <b>«На экран «Домой»»</b></li>
+                 <li>Нажмите <b>«Добавить»</b> в правом верхнем углу</li>
+               </ol>
+               <p style="margin-top:10px;font-size:12px;color:#888">После установки приложение откроется без адресной строки — как настоящее.</p>`
+      };
+    } else if (browser === 'chrome-ios') {
+      return {
+        icon: '🔵',
+        title: 'Установка в Chrome (iOS)',
+        html: `<p>Чтобы установить приложение:</p>
+               <ol>
+                 <li>Нажмите <b>⋮</b> (три точки) в правом верхнем углу</li>
+                 <li>Выберите <b>«Добавить на экран Домой»</b></li>
+                 <li>Подтвердите добавление</li>
+               </ol>
+               <p style="margin-top:10px;font-size:12px;color:#888">⚠️ Если пункт не появляется — откройте эту страницу в Safari.</p>`
+      };
+    } else {
+      return {
+        icon: '🟡',
+        title: 'Установка через Safari',
+        html: `<p>Ваш браузер (${info.browserName}) не поддерживает установку приложений.</p>
+               <p style="margin-top:10px"><b>Что сделать:</b></p>
+               <ol>
+                 <li>Откройте <b>меню браузера</b> (обычно три точки или линии)</li>
+                 <li>Выберите <b>«Открыть в Safari»</b></li>
+                 <li>В Safari нажмите <b>«Поделиться»</b> → <b>«На экран Домой»</b></li>
+               </ol>`
+      };
+    }
+  }
+  
+  if (isAndroid) {
+    if (browser === 'chrome' || browser === 'edge' || browser === 'opera' || browser === 'samsung') {
+      return {
+        icon: info.icon,
+        title: `Установка в ${info.browserName}`,
+        html: `<p>Чтобы установить приложение на Android:</p>
+               <ol>
+                 <li>Нажмите <b>⋮</b> (меню) в правом верхнем углу</li>
+                 <li>Выберите <b>«Добавить на главный экран»</b> или <b>«Установить приложение»</b></li>
+                 <li>Подтвердите установку</li>
+               </ol>
+               <p style="margin-top:10px;font-size:12px;color:#888">Иконка появится на рабочем столе — как у обычного приложения.</p>`
+      };
+    } else if (browser === 'yandex') {
+      return {
+        icon: '🟡',
+        title: 'Установка в Яндекс Браузере',
+        html: `<p>Чтобы установить приложение:</p>
+               <ol>
+                 <li>Нажмите <b>☰</b> (меню) внизу экрана</li>
+                 <li>Выберите <b>«Добавить на главный экран»</b></li>
+                 <li>Подтвердите добавление</li>
+               </ol>
+               <p style="margin-top:10px;font-size:12px;color:#888">Если пункта нет — обновите Яндекс Браузер до последней версии.</p>`
+      };
+    } else {
+      return {
+        icon: '🦊',
+        title: `Установка в ${info.browserName}`,
+        html: `<p>Ваш браузер может не поддерживать установку PWA.</p>
+               <p style="margin-top:10px"><b>Попробуйте:</b></p>
+               <ol>
+                 <li>Открыть меню браузера (три точки или линии)</li>
+                 <li>Найти пункт <b>«Добавить на главный экран»</b> или <b>«Установить»</b></li>
+                 <li>Если такого пункта нет — установите <b>Chrome</b> из Google Play</li>
+               </ol>`
+      };
+    }
+  }
+  
+  // Десктоп
+  return {
+    icon: '💻',
+    title: 'Установка на компьютер',
+    html: `<p>В адресной строке ${info.browserName} должна появиться иконка установки (⊕ или 📥).</p>
+           <p style="margin-top:10px">Или через меню:</p>
+           <ol>
+             <li>Откройте меню браузера (три точки)</li>
+             <li>Найдите <b>«Установить приложение»</b> или <b>«Создать ярлык»</b></li>
+           </ol>`
+  };
+}
+
+// ===== ЛОГИКА ПОКАЗА ПОДСКАЗКИ =====
+const STORAGE_KEY = 'fitarevskaya_install_hint';
+
+function shouldShowHint() {
+  // Не показывать, если уже в режиме приложения
+  if (window.matchMedia('(display-mode: standalone)').matches) return false;
+  if (window.navigator.standalone) return false;
+  
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved === 'installed' || saved === 'never') return false;
+  
+  return true;
+}
+
+function showHint() {
+  if (!shouldShowHint()) return;
+  
+  const info = getBrowserInfo();
+  const instructions = getInstructions(info);
+  
+  document.getElementById('browserIcon').textContent = instructions.icon;
+  document.getElementById('installTitle').textContent = instructions.title;
+  document.getElementById('installInstruction').innerHTML = instructions.html;
+  
+  // Сначала показываем тост
+  document.getElementById('installToast').classList.add('show');
+  
+  // Через 5 секунд, если не закрыли — показываем модалку
+  setTimeout(() => {
+    if (document.getElementById('installToast').classList.contains('show')) {
+      document.getElementById('installToast').classList.remove('show');
+      document.getElementById('installOverlay').classList.add('show');
+    }
+  }, 5000);
+}
+
+function hideToast(action) {
+  document.getElementById('installToast').classList.remove('show');
+  document.getElementById('installOverlay').classList.remove('show');
+  
+  if (action === 'never') {
+    localStorage.setItem(STORAGE_KEY, 'never');
+  } else if (action === 'installed') {
+    localStorage.setItem(STORAGE_KEY, 'installed');
+  }
+  // 'later' — не сохраняем, покажем в следующий раз
+}
+
+// Закрытие модалки по клику на фон
+document.getElementById('installOverlay').addEventListener('click', function(e) {
+  if (e.target === this) hideToast('later');
+});
+
+// Показываем подсказку через 3 секунды после загрузки
+setTimeout(showHint, 3000);
+</script>
 </body>
 </html>
