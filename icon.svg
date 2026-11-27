@@ -1,39 +1,62 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"
-     aria-label="Подача заявки в управляющую компанию">
+     aria-label="Домовой журнал — заявки и обращения">
 
   <defs>
-    <!-- фон: синий градиент (ЖКХ / сервис) -->
+    <!-- скруглённый фон с лёгким градиентом -->
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#38bdf8"/>
-      <stop offset="1" stop-color="#1d4ed8"/>
+      <stop offset="0" stop-color="#FFA726"/>
+      <stop offset="1" stop-color="#FF9800"/>
     </linearGradient>
-    <!-- мягкая тень под «бабблом» -->
+
+    <!-- градиент линии от карандаша: зелёный → оранжевый -->
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4CAF50"/>
+      <stop offset="1" stop-color="#FF9800"/>
+    </linearGradient>
+
+    <!-- мягкая тень под блокнотом -->
     <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.25"/>
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity="0.35"/>
     </filter>
   </defs>
 
-  <!-- скруглённая подложка -->
+  <!-- фон: оранжевый скруглённый квадрат -->
   <rect width="512" height="512" rx="112" fill="url(#bg)"/>
 
-  <!-- диалоговое окно (заявка) с «хвостиком» -->
-  <path d="M140 112 H372
-           Q416 112 416 156 V286
-           Q416 330 372 330 H226
-           L170 388 V330 H140
-           Q96 330 96 286 V156
-           Q96 112 140 112 Z"
-        fill="#ffffff" filter="url(#sh)"/>
+  <!-- блокнот: тёмный, повёрнутый на -8° -->
+  <g transform="rotate(-8 256 256)">
+    <rect x="120" y="90" width="272" height="340" rx="24"
+          fill="#1e1a16" filter="url(#sh)"/>
 
-  <!-- дом: крыша -->
-  <path d="M256 158 L330 226 H182 Z" fill="#1d4ed8"/>
+    <!-- корешок (левая полоса) -->
+    <rect x="120" y="90" width="28" height="340" rx="24" fill="#2a2420"/>
 
-  <!-- дом: корпус -->
-  <rect x="198" y="226" width="116" height="62" rx="6" fill="#2563eb"/>
+    <!-- линии на страницах (белые, полупрозрачные) -->
+    <line x1="170" y1="150" x2="370" y2="150" stroke="#ffffff" stroke-opacity="0.15" stroke-width="4" stroke-linecap="round"/>
+    <line x1="170" y1="195" x2="370" y2="195" stroke="#ffffff" stroke-opacity="0.15" stroke-width="4" stroke-linecap="round"/>
+    <line x1="170" y1="240" x2="370" y2="240" stroke="#ffffff" stroke-opacity="0.15" stroke-width="4" stroke-linecap="round"/>
+    <line x1="170" y1="285" x2="370" y2="285" stroke="#ffffff" stroke-opacity="0.15" stroke-width="4" stroke-linecap="round"/>
+    <line x1="170" y1="330" x2="370" y2="330" stroke="#ffffff" stroke-opacity="0.15" stroke-width="4" stroke-linecap="round"/>
+    <line x1="170" y1="375" x2="300" y2="375" stroke="#ffffff" stroke-opacity="0.15" stroke-width="4" stroke-linecap="round"/>
+  </g>
 
-  <!-- дверь -->
-  <rect x="238" y="250" width="36" height="38" rx="4" fill="#ffffff"/>
+  <!-- карандаш: зелёный, повёрнутый на -35°, рисует линию -->
+  <g transform="rotate(-35 256 256)">
+    <!-- корпус карандаша -->
+    <rect x="310" y="180" width="38" height="200" rx="6" fill="#4CAF50"/>
+    <!-- тёмная полоса на корпусе -->
+    <rect x="310" y="180" width="12" height="200" rx="6" fill="#388E3C"/>
+    <!-- деревянная часть -->
+    <polygon points="310,380 348,380 329,430" fill="#FFCC80"/>
+    <!-- грифель -->
+    <polygon points="322,415 336,415 329,430" fill="#1e1a16"/>
+    <!-- ластик (сверху) -->
+    <rect x="310" y="160" width="38" height="28" rx="6" fill="#8D6E63"/>
+    <rect x="310" y="185" width="38" height="8" fill="#BDBDBD"/>
+  </g>
 
-  <!-- окно -->
-  <rect x="210" y="240" width="18" height="18" rx="3" fill="#bfdbfe"/>
+  <!-- изогнутая линия от кончика карандаша (градиент зелёный → оранжевый) -->
+  <path d="M 200 380 Q 230 340 270 360 T 340 330"
+        fill="none" stroke="url(#line)" stroke-width="6"
+        stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
