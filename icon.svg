@@ -1,34 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Скруглённый фон (как у иконок приложений) -->
-  <rect width="512" height="512" rx="110" fill="#00AFF0"/>
+  <!-- Фон — закруглённый квадрат как у иконок приложений -->
+  <rect width="512" height="512" rx="110" fill="#0078D4"/>
   
-  <!-- Облако (форма в стиле Skype) -->
-  <path d="M 130 320 
-           C 90 320, 70 290, 90 260 
-           C 80 220, 110 190, 150 195 
-           C 170 150, 220 140, 260 160 
-           C 300 130, 360 140, 380 180 
-           C 420 180, 440 210, 430 250 
-           C 450 280, 430 320, 390 320 
-           Z" 
-        fill="#FFFFFF" opacity="0.95"/>
+  <!-- Градиентный блик сверху (как в Skype) -->
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#50E6FF" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#0078D4" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="256" rx="110" fill="url(#skyGrad)"/>
   
-  <!-- Домик внутри облака -->
-  <!-- Крыша (треугольник) -->
-  <path d="M 256 200 L 200 250 L 312 250 Z" fill="#00AFF0" stroke="#00AFF0" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Облако (пухлое, как в Skype) -->
+  <path d="
+    M 140 280
+    C 100 280, 90 220, 130 200
+    C 130 140, 190 120, 230 150
+    C 260 100, 340 100, 370 150
+    C 420 140, 440 200, 410 240
+    C 440 260, 430 310, 380 310
+    L 170 310
+    C 130 310, 120 280, 140 280
+    Z
+  " fill="#FFFFFF"/>
   
-  <!-- Основание дома (прямоугольник) -->
-  <rect x="210" y="250" width="92" height="60" rx="4" fill="#00AFF0"/>
-  
+  <!-- Домик внутри облака (вместо буквы S) -->
+  <!-- Крыша -->
+  <path d="M 256 170 L 200 220 L 215 220 L 215 270 L 297 270 L 297 220 L 312 220 Z" fill="#0078D4"/>
   <!-- Дверь -->
-  <rect x="240" y="275" width="32" height="35" rx="3" fill="#00AFF0"/>
-  
+  <rect x="242" y="240" width="28" height="30" rx="3" fill="#0078D4"/>
   <!-- Окно слева -->
-  <rect x="218" y="262" width="16" height="16" rx="2" fill="#00AFF0"/>
-  
+  <rect x="222" y="232" width="14" height="14" rx="2" fill="#0078D4"/>
   <!-- Окно справа -->
-  <rect x="278" y="262" width="16" height="16" rx="2" fill="#00AFF0"/>
-  
-  <!-- Труба на крыше -->
-  <rect x="285" y="215" width="14" height="25" rx="2" fill="#00AFF0"/>
+  <rect x="276" y="232" width="14" height="14" rx="2" fill="#0078D4"/>
 </svg>
