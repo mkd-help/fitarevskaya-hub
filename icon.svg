@@ -1,20 +1,34 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Фон -->
-  <rect width="512" height="512" rx="100" fill="#2a2420"/>
+  <!-- Скруглённый фон (как у иконок приложений) -->
+  <rect width="512" height="512" rx="110" fill="#00AFF0"/>
   
-  <!-- Дом -->
-  <path d="M256 80 L120 200 L120 420 L200 420 L200 320 L312 320 L312 420 L392 420 L392 200 Z" fill="#ff9800" stroke="#1a1410" stroke-width="8"/>
+  <!-- Облако (форма в стиле Skype) -->
+  <path d="M 130 320 
+           C 90 320, 70 290, 90 260 
+           C 80 220, 110 190, 150 195 
+           C 170 150, 220 140, 260 160 
+           C 300 130, 360 140, 380 180 
+           C 420 180, 440 210, 430 250 
+           C 450 280, 430 320, 390 320 
+           Z" 
+        fill="#FFFFFF" opacity="0.95"/>
+  
+  <!-- Домик внутри облака -->
+  <!-- Крыша (треугольник) -->
+  <path d="M 256 200 L 200 250 L 312 250 Z" fill="#00AFF0" stroke="#00AFF0" stroke-width="4" stroke-linejoin="round"/>
+  
+  <!-- Основание дома (прямоугольник) -->
+  <rect x="210" y="250" width="92" height="60" rx="4" fill="#00AFF0"/>
   
   <!-- Дверь -->
-  <rect x="230" y="320" width="52" height="100" rx="8" fill="#1a1410"/>
+  <rect x="240" y="275" width="32" height="35" rx="3" fill="#00AFF0"/>
   
-  <!-- Документ -->
-  <rect x="160" y="140" width="80" height="100" rx="8" fill="#fff" stroke="#1a1410" stroke-width="6"/>
-  <line x1="175" y1="165" x2="225" y2="165" stroke="#ff9800" stroke-width="4"/>
-  <line x1="175" y1="185" x2="225" y2="185" stroke="#ff9800" stroke-width="4"/>
-  <line x1="175" y1="205" x2="210" y2="205" stroke="#ff9800" stroke-width="4"/>
+  <!-- Окно слева -->
+  <rect x="218" y="262" width="16" height="16" rx="2" fill="#00AFF0"/>
   
-  <!-- Карандаш -->
-  <path d="M320 160 L360 120 L380 140 L340 180 Z" fill="#4caf50" stroke="#1a1410" stroke-width="6"/>
-  <path d="M340 180 L320 200 L310 190 Z" fill="#1a1410"/>
+  <!-- Окно справа -->
+  <rect x="278" y="262" width="16" height="16" rx="2" fill="#00AFF0"/>
+  
+  <!-- Труба на крыше -->
+  <rect x="285" y="215" width="14" height="25" rx="2" fill="#00AFF0"/>
 </svg>
