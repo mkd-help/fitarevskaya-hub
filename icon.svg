@@ -1,27 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Тёмный фон проекта -->
-  <rect width="512" height="512" rx="110" fill="#2a2420"/>
-  
-  <!-- Облако (оранжевое, как акцент проекта) -->
-  <path d="
-    M 140 280
-    C 100 280, 90 220, 130 200
-    C 130 140, 190 120, 230 150
-    C 260 100, 340 100, 370 150
-    C 420 140, 440 200, 410 240
-    C 440 260, 430 310, 380 310
-    L 170 310
-    C 130 310, 120 280, 140 280
-    Z
-  " fill="#ff9800"/>
-  
-  <!-- Домик внутри облака (тёмный, контрастный) -->
-  <!-- Крыша -->
-  <path d="M 256 170 L 200 220 L 215 220 L 215 270 L 297 270 L 297 220 L 312 220 Z" fill="#2a2420"/>
-  <!-- Дверь -->
-  <rect x="242" y="240" width="28" height="30" rx="3" fill="#2a2420"/>
-  <!-- Окно слева -->
-  <rect x="222" y="232" width="14" height="14" rx="2" fill="#2a2420"/>
-  <!-- Окно справа -->
-  <rect x="276" y="232" width="14" height="14" rx="2" fill="#2a2420"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"
+     aria-label="Подача заявки в управляющую компанию">
+
+  <defs>
+    <!-- фон: синий градиент (ЖКХ / сервис) -->
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <!-- мягкая тень под «бабблом» -->
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- скруглённая подложка -->
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+
+  <!-- диалоговое окно (заявка) с «хвостиком» -->
+  <path d="M140 112 H372
+           Q416 112 416 156 V286
+           Q416 330 372 330 H226
+           L170 388 V330 H140
+           Q96 330 96 286 V156
+           Q96 112 140 112 Z"
+        fill="#ffffff" filter="url(#sh)"/>
+
+  <!-- дом: крыша -->
+  <path d="M256 158 L330 226 H182 Z" fill="#1d4ed8"/>
+
+  <!-- дом: корпус -->
+  <rect x="198" y="226" width="116" height="62" rx="6" fill="#2563eb"/>
+
+  <!-- дверь -->
+  <rect x="238" y="250" width="36" height="38" rx="4" fill="#ffffff"/>
+
+  <!-- окно -->
+  <rect x="210" y="240" width="18" height="18" rx="3" fill="#bfdbfe"/>
 </svg>
