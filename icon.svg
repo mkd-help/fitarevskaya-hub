@@ -1,17 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Фон — закруглённый квадрат как у иконок приложений -->
-  <rect width="512" height="512" rx="110" fill="#0078D4"/>
+  <!-- Тёмный фон проекта -->
+  <rect width="512" height="512" rx="110" fill="#2a2420"/>
   
-  <!-- Градиентный блик сверху (как в Skype) -->
-  <defs>
-    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#50E6FF" stop-opacity="0.5"/>
-      <stop offset="100%" stop-color="#0078D4" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
-  <rect width="512" height="256" rx="110" fill="url(#skyGrad)"/>
-  
-  <!-- Облако (пухлое, как в Skype) -->
+  <!-- Облако (оранжевое, как акцент проекта) -->
   <path d="
     M 140 280
     C 100 280, 90 220, 130 200
@@ -22,15 +13,15 @@
     L 170 310
     C 130 310, 120 280, 140 280
     Z
-  " fill="#FFFFFF"/>
+  " fill="#ff9800"/>
   
-  <!-- Домик внутри облака (вместо буквы S) -->
+  <!-- Домик внутри облака (тёмный, контрастный) -->
   <!-- Крыша -->
-  <path d="M 256 170 L 200 220 L 215 220 L 215 270 L 297 270 L 297 220 L 312 220 Z" fill="#0078D4"/>
+  <path d="M 256 170 L 200 220 L 215 220 L 215 270 L 297 270 L 297 220 L 312 220 Z" fill="#2a2420"/>
   <!-- Дверь -->
-  <rect x="242" y="240" width="28" height="30" rx="3" fill="#0078D4"/>
+  <rect x="242" y="240" width="28" height="30" rx="3" fill="#2a2420"/>
   <!-- Окно слева -->
-  <rect x="222" y="232" width="14" height="14" rx="2" fill="#0078D4"/>
+  <rect x="222" y="232" width="14" height="14" rx="2" fill="#2a2420"/>
   <!-- Окно справа -->
-  <rect x="276" y="232" width="14" height="14" rx="2" fill="#0078D4"/>
+  <rect x="276" y="232" width="14" height="14" rx="2" fill="#2a2420"/>
 </svg>
